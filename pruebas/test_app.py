@@ -71,5 +71,20 @@ class PruebasAprovecha(unittest.TestCase):
         self.assertEqual(respuesta.status_code, 400)
 
 
+
+    def test_resumen(self):
+        self.cliente.post(
+            "/alimentos",
+            json={"nombre": "Fruta", "cantidad": 4}
+        )
+
+        respuesta = self.cliente.get("/resumen")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(
+            respuesta.get_json()["unidades_disponibles"], 4
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

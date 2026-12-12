@@ -4,7 +4,7 @@ import os
 
 app = Flask(__name__)
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DB = os.getenv("DB_PATH", "alimentos.db")
 
 
@@ -97,6 +97,21 @@ def reservar(id):
             }), 409
 
     return jsonify({"mensaje": "Reserva realizada"})
+
+
+
+@app.route("/resumen")
+def resumen():
+    with conectar() as con:
+        productos, unidades = con.execute(
+            "SELECT COUNT(*), COALESCE(SUM(cantidad), 0) "
+            "FROM alimentos"
+        ).fetchone()
+
+    return jsonify({
+        "productos_registrados": productos,
+        "unidades_disponibles": unidades
+    })
 
 
 inicializar()
